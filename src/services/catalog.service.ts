@@ -9,7 +9,13 @@ const listCategories = async () => {
 
 const createCategory = async (req: any) => {
     const b = req.body || {};
-    const row = { id: b.id, name: b.name, description: b.description || "", items_count: asNumber(b.items ?? b.items_count), color: b.color || "#4f46e5" };
+    const row = {
+        id: b.id || `CAT-${Date.now().toString(36).toUpperCase()}`,
+        name: b.name,
+        description: b.description || "",
+        items_count: asNumber(b.items ?? b.items_count),
+        color: b.color || "#4f46e5",
+    };
     await catalogModel.createCategory(row);
     return toCategory({ ...row, items_count: row.items_count });
 };

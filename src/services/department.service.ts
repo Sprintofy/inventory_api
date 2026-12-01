@@ -10,7 +10,7 @@ const listDepartments = async () => {
 const createDepartment = async (req: any) => {
     const b = req.body || {};
     const row = {
-        id: b.id,
+        id: b.id || `DEP-${Date.now().toString(36).toUpperCase()}`,
         name: b.name,
         code: b.code || "",
         manager: b.manager || "",

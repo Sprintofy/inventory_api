@@ -48,7 +48,7 @@ const createItem = async (req: any) => {
   const vintage = String(b.dateOfVintage ?? b.date_of_vintage ?? "").trim();
 
   const row = {
-    id: b.id,
+    id: b.id || `INV-${Date.now().toString(36).toUpperCase()}`,
     device_name: b.deviceName || b.device_name || "",
     brand: b.brand || "",
     type: String(b.type || "C").trim().toUpperCase(),

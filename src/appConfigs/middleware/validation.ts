@@ -60,6 +60,7 @@ export const schemas = {
   // Inventory item validation
   createItem: {
     [Segments.BODY]: Joi.object().keys({
+      id: Joi.string().allow(""),
       deviceName: Joi.string().min(1).max(255).required(),
       brand: Joi.string().max(255).allow(""),
       type: Joi.string().valid("W", "C", "NC").required(),
@@ -71,6 +72,7 @@ export const schemas = {
       notes: Joi.string().allow(""),
       cpuType: Joi.string().valid("CAN", "NKN", "SA").allow(""),
       department: Joi.string().max(255).required(),
+      status: Joi.string().valid("active", "inactive").allow(""),
     }),
   },
 
@@ -116,8 +118,11 @@ export const schemas = {
   // Category validation
   createCategory: {
     [Segments.BODY]: Joi.object().keys({
+      id: Joi.string().allow(""),
       name: Joi.string().min(2).max(255).required(),
       description: Joi.string().min(2).max(1000).required(),
+      items: Joi.number().integer().min(0).allow(""),
+      color: Joi.string().pattern(/^#[0-9A-Fa-f]{6}$/).allow(""),
     }),
   },
 
@@ -125,6 +130,8 @@ export const schemas = {
     [Segments.BODY]: Joi.object().keys({
       name: Joi.string().min(2).max(255),
       description: Joi.string().min(2).max(1000),
+      color: Joi.string().pattern(/^#[0-9A-Fa-f]{6}$/).allow(""),
+      items: Joi.number().integer().min(0).allow(""),
     }),
     [Segments.PARAMS]: Joi.object().keys({
       id: Joi.string().required(),
@@ -134,11 +141,12 @@ export const schemas = {
   // Department validation
   createDepartment: {
     [Segments.BODY]: Joi.object().keys({
+      id: Joi.string().allow(""),
       name: Joi.string().min(2).max(255).required(),
       code: Joi.string().min(2).max(50).required(),
-      color: Joi.string()
-        .pattern(/^#[0-9A-Fa-f]{6}$/)
-        .required(),
+      color: Joi.string().pattern(/^#[0-9A-Fa-f]{6}$/).allow(""),
+      manager: Joi.string().max(255).allow(""),
+      status: Joi.string().valid("active", "inactive").allow(""),
     }),
   },
 
