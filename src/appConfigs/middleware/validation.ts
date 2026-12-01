@@ -89,6 +89,7 @@ export const schemas = {
       notes: Joi.string().allow(""),
       cpuType: Joi.string().valid("CAN", "NKN", "SA").allow(""),
       department: Joi.string().max(255),
+      status: Joi.string().valid("active", "inactive"),
     }),
     [Segments.PARAMS]: Joi.object().keys({
       id: Joi.string().required(),

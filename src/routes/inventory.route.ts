@@ -2,7 +2,7 @@
 import express from 'express';
 const router = express.Router();
 import inventoryController from '../controllers/inventory.controller';
-import { validate, validateIdParam } from '../appConfigs/middleware/validation';
+import { validate } from '../appConfigs/middleware/validation';
 
 // Item routes with validation
 router.get('/items', inventoryController.listItems);
@@ -16,7 +16,7 @@ router.get('/stock-in/mis', validate('stockInFilters'), inventoryController.stoc
 router.get('/stock-in/earliest', validate('stockInFilters'), inventoryController.earliestTxnDate);
 router.post('/stock-in', validate('stockIn'), inventoryController.stockIn);
 router.post('/stock-out', validate('stockOut'), inventoryController.stockOut);
-router.get('/stock-in/history', validateIdParam, inventoryController.getStockInHistory);
+router.get('/stock-in/history', inventoryController.getStockInHistory);
 router.get('/transactions', inventoryController.listTransactions);
 
 export default router;
